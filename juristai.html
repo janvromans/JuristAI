@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JuristAI — Juridische hulp voor ondernemers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --ink2: #4a4a4a;
+    --ink3: #8a8a8a;
+    --paper: #f8f5ef;
+    --paper2: #f0ece3;
+    --paper3: #e8e3d8;
+    --accent: #1a3a2a;
+    --accent2: #2a5a3a;
+    --accent-light: #d4e8da;
+    --red: #c0392b;
+    --amber: #d4820a;
+    --green: #1a6b3a;
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 2rem;
+    border-bottom: 1px solid var(--paper3);
+    background: var(--paper);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.5rem;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+  }
+
+  .logo span {
+    font-style: italic;
+    color: var(--ink3);
+    font-size: 1rem;
+    margin-left: 6px;
+  }
+
+  .badge {
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 99px;
+    letter-spacing: 0.3px;
+  }
+
+  /* HERO */
+  .hero {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 4rem 2rem 2rem;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    line-height: 1.15;
+    letter-spacing: -1px;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent2);
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+    color: var(--ink2);
+    max-width: 520px;
+    margin: 0 auto 2.5rem;
+    font-weight: 300;
+  }
+
+  /* TOOL SELECTOR */
+  .tools {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 2rem;
+  }
+
+  .tool-btn {
+    padding: 8px 18px;
+    border-radius: 99px;
+    border: 1px solid var(--paper3);
+    background: var(--paper);
+    color: var(--ink2);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-weight: 400;
+  }
+
+  .tool-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .tool-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  /* MAIN INTERFACE */
+  .app {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 2rem 4rem;
+  }
+
+  .input-card {
+    background: #fff;
+    border: 1px solid var(--paper3);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+
+  .input-label {
+    padding: 1rem 1.25rem 0.5rem;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink3);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--paper2);
+    background: var(--paper2);
+  }
+
+  textarea {
+    width: 100%;
+    border: none;
+    outline: none;
+    resize: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    background: #fff;
+    padding: 1.25rem;
+    min-height: 140px;
+    line-height: 1.6;
+  }
+
+  textarea::placeholder { color: var(--ink3); }
+
+  .input-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1.25rem;
+    border-top: 1px solid var(--paper2);
+    background: var(--paper2);
+  }
+
+  .disclaimer {
+    font-size: 11px;
+    color: var(--ink3);
+  }
+
+  .submit-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .submit-btn:hover { background: var(--accent2); transform: translateY(-1px); }
+  .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  /* EXAMPLES */
+  .examples {
+    margin-top: 1rem;
+  }
+
+  .examples-label {
+    font-size: 12px;
+    color: var(--ink3);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .example-chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .chip {
+    padding: 5px 12px;
+    border-radius: 6px;
+    background: var(--paper2);
+    color: var(--ink2);
+    font-size: 12px;
+    cursor: pointer;
+    border: 1px solid var(--paper3);
+    transition: all 0.12s;
+  }
+
+  .chip:hover { background: var(--accent-light); color: var(--accent); border-color: var(--accent-light); }
+
+  /* ANSWER */
+  .answer-card {
+    margin-top: 1.5rem;
+    background: #fff;
+    border: 1px solid var(--paper3);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    animation: fadeUp 0.3s ease;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .answer-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--paper2);
+    background: var(--paper2);
+  }
+
+  .answer-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 14px;
+  }
+
+  .answer-meta {
+    flex: 1;
+  }
+
+  .answer-title {
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--ink);
+  }
+
+  .answer-sub {
+    font-size: 11px;
+    color: var(--ink3);
+  }
+
+  .answer-body {
+    padding: 1.5rem 1.25rem;
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: var(--ink);
+  }
+
+  .answer-body h3 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.1rem;
+    color: var(--accent);
+    margin: 1.2rem 0 0.5rem;
+  }
+
+  .answer-body h3:first-child { margin-top: 0; }
+
+  .answer-body ul {
+    padding-left: 1.2rem;
+    margin: 0.5rem 0;
+  }
+
+  .answer-body li { margin: 0.3rem 0; }
+
+  .answer-body strong { font-weight: 500; color: var(--ink); }
+
+  .answer-body .risk-high {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #fef0ee;
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .answer-body .risk-mid {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #fff8ec;
+    color: var(--amber);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .answer-body .risk-ok {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #edf7f1;
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .answer-footer {
+    padding: 0.75rem 1.25rem;
+    border-top: 1px solid var(--paper2);
+    background: var(--paper2);
+    font-size: 11px;
+    color: var(--ink3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .copy-btn {
+    background: none;
+    border: 1px solid var(--paper3);
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    color: var(--ink2);
+    transition: all 0.12s;
+  }
+
+  .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* LOADING */
+  .loading {
+    padding: 2rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--ink3);
+    font-size: 14px;
+  }
+
+  .dots {
+    display: flex;
+    gap: 4px;
+  }
+
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+
+  .dot:nth-child(2) { animation-delay: 0.2s; }
+  .dot:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes pulse {
+    0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+    40% { transform: scale(1); opacity: 1; }
+  }
+
+  /* STATS */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 3rem 0 0;
+    max-width: 780px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 2rem;
+  }
+
+  .stat {
+    background: #fff;
+    border: 1px solid var(--paper3);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Instrument Serif', serif;
+    font-size: 2rem;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--ink3);
+    font-weight: 300;
+  }
+
+  /* ERROR */
+  .error {
+    padding: 1rem 1.25rem;
+    color: var(--red);
+    font-size: 14px;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--paper3);
+    padding: 1.5rem 2rem;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink3);
+    margin-top: 4rem;
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 1rem; }
+    .hero { padding: 2rem 1rem 1.5rem; }
+    .app { padding: 0 1rem 3rem; }
+    .stats { padding: 0 1rem; grid-template-columns: repeat(3,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">JuristAI <span>voor ondernemers</span></div>
+  <div class="badge">Demo versie</div>
+</header>
+
+<section class="hero">
+  <h1>Juridische hulp<br><em>zonder advocaatkosten</em></h1>
+  <p>Stel je juridische vraag, upload een contract of vraag om een brief. Binnen seconden een helder antwoord in gewone taal.</p>
+</section>
+
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">€280</div>
+    <div class="stat-label">Gem. besparing per vraag vs. advocaat</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">&lt;30s</div>
+    <div class="stat-label">Gemiddelde reactietijd</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">NL</div>
+    <div class="stat-label">Gericht op Nederlands recht</div>
+  </div>
+</div>
+
+<div class="app" style="margin-top: 2.5rem;">
+
+  <div class="tools">
+    <button class="tool-btn active" data-tool="vraag" onclick="setTool(this)">Juridische vraag</button>
+    <button class="tool-btn" data-tool="contract" onclick="setTool(this)">Contract checken</button>
+    <button class="tool-btn" data-tool="incasso" onclick="setTool(this)">Incassobrief</button>
+    <button class="tool-btn" data-tool="ontslag" onclick="setTool(this)">Ontslag & arbeidsrecht</button>
+    <button class="tool-btn" data-tool="avg" onclick="setTool(this)">AVG / Privacy</button>
+  </div>
+
+  <div class="input-card">
+    <div class="input-label" id="input-label">Stel je juridische vraag</div>
+    <textarea id="main-input" placeholder="Bijv: Mag ik een medewerker ontslaan tijdens de proeftijd als hij ziek is?" rows="5"></textarea>
+    <div class="input-footer">
+      <div class="disclaimer">Geen juridisch advies. Raadpleeg bij complexe zaken een advocaat.</div>
+      <button class="submit-btn" id="submit-btn" onclick="submitQuestion()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        Analyseer
+      </button>
+    </div>
+  </div>
+
+  <div class="examples" id="examples-block">
+    <div class="examples-label">Voorbeeldvragen</div>
+    <div class="example-chips" id="example-chips"></div>
+  </div>
+
+  <div id="answer-container"></div>
+
+</div>
+
+<footer>
+  JuristAI is een demo product · Geen juridisch advies · Powered by Claude AI · © 2025
+</footer>
+
+<script>
+const TOOLS = {
+  vraag: {
+    label: 'Stel je juridische vraag',
+    placeholder: 'Bijv: Mag ik een medewerker ontslaan tijdens de proeftijd als hij ziek is?',
+    examples: [
+      'Mag ik een klant aansprakelijk stellen voor schade?',
+      'Wat zijn mijn rechten als leverancier niet levert?',
+      'Is een mondeling contract geldig in Nederland?',
+      'Hoe lang mag ik een vordering bewaren?'
+    ],
+    systemPrompt: `Je bent JuristAI, een juridische assistent voor Nederlandse MKB-ondernemers. Geef praktisch, duidelijk advies in gewone taal gebaseerd op Nederlands recht. Structureer je antwoord met duidelijke kopjes. Wees concreet en to-the-point. Eindig altijd met een "Samenvatting" en een "Let op" over wanneer professioneel advies nodig is. Gebruik **vetgedrukte** tekst voor belangrijke punten. Max 400 woorden.`
+  },
+  contract: {
+    label: 'Plak of beschrijf je contract',
+    placeholder: 'Plak hier de tekst van je contract, of beschrijf de clausule die je wil laten checken...',
+    examples: [
+      'Controleer deze non-concurrentieclausule: "Werknemer mag 2 jaar na einde dienstverband niet werkzaam zijn in dezelfde branche binnen 50km"',
+      'Is dit boetebeding redelijk: €500 boete per dag bij te late levering?',
+      'Wat zijn de risicos in dit betalingsbeding: betaling binnen 60 dagen na factuur?'
+    ],
+    systemPrompt: `Je bent JuristAI, specialist in contractrecht voor Nederlandse MKB-ondernemers. Analyseer het contract of de clausule en geef een risico-inschatting. Gebruik deze structuur:
+1. **Risico-overzicht** (benoem: Hoog risico / Gemiddeld risico / Acceptabel)
+2. **Analyse per punt**
+3. **Advies** (wat moet aangepast worden?)
+4. **Samenvatting**
+Wees specifiek en praktisch. Max 450 woorden.`
+  },
+  incasso: {
+    label: 'Beschrijf de situatie voor de incassobrief',
+    placeholder: 'Bijv: Klant heeft factuur van €3.400 al 60 dagen niet betaald, 2 herinneringen verstuurd, wil nu formele aanmaning...',
+    examples: [
+      'Factuur €2.800 al 45 dagen niet betaald, eerste herinnering genegeerd',
+      'Klant betwist factuur maar heeft dienst wel ontvangen, schuld €1.200',
+      'Aannemer niet afgerond, wil €5.000 terugvorderen'
+    ],
+    systemPrompt: `Je bent JuristAI. Schrijf een professionele, juridisch correcte incasso- of aanmaningsbrief in het Nederlands op basis van de situatie. De brief moet:
+- Formeel maar helder zijn
+- De juridische grondslag vermelden (art. 6:74 BW of vergelijkbaar)
+- Een duidelijke betalingstermijn stellen (14 dagen)
+- Gevolgen van niet-betalen vermelden (incassobureau, rechter, rente + kosten)
+- Professioneel maar stevig van toon zijn
+Maak een complete, verstuurklare brief. Gebruik [NAAM], [BEDRIJF], [DATUM] als placeholders.`
+  },
+  ontslag: {
+    label: 'Beschrijf de situatie',
+    placeholder: 'Bijv: Wil medewerker ontslaan wegens disfunctioneren, in dienst 3 jaar, vaste aanstelling, heb 2 waarschuwingen gegeven...',
+    examples: [
+      'Medewerker 2 jaar in dienst, regelmatig te laat, 3 schriftelijke waarschuwingen',
+      'Bedrijfsreorganisatie, moet 2 van 5 medewerkers ontslaan',
+      'Medewerker in proeftijd, voldoet niet, wil ontslaan',
+      'Zieke medewerker 2 jaar ziek, wil ontslagprocedure starten'
+    ],
+    systemPrompt: `Je bent JuristAI, specialist in Nederlands arbeidsrecht voor MKB-werkgevers. Analyseer de ontslagsituatie en geef concreet advies. Structuur:
+1. **Ontslaggrond** (welke grond van toepassing: a t/m h gronden)
+2. **Procedure** (stappen die genomen moeten worden)
+3. **Risicos** (wat kan misgaan?)
+4. **Transitievergoeding** (indicatie)
+5. **Advies** (wat nu te doen?)
+Wees praktisch en specifiek voor de situatie. Max 450 woorden.`
+  },
+  avg: {
+    label: 'Beschrijf je AVG / privacy vraag',
+    placeholder: 'Bijv: Wil klantgegevens gebruiken voor marketing, wat moet ik regelen? Of: Medewerker wil zijn data inzien...',
+    examples: [
+      'Mag ik e-mailadressen van klanten gebruiken voor nieuwsbrief?',
+      'Welke persoonsgegevens mag ik van sollicitanten bewaren?',
+      'Medewerker vraagt om inzage in zijn dossier',
+      'Moet ik een verwerkersovereenkomst hebben met mijn boekhouder?'
+    ],
+    systemPrompt: `Je bent JuristAI, specialist in AVG/GDPR voor Nederlandse MKB-ondernemers. Geef praktisch advies over de privacy-vraag. Structuur:
+1. **Kort antwoord** (Ja/Nee/Afhankelijk van...)
+2. **Juridische basis** (welk AVG-artikel is van toepassing)
+3. **Wat moet je doen** (concrete stappen)
+4. **Risico bij niet-naleving** (boetes, meldplicht)
+5. **Samenvatting**
+Gebruik gewone taal, geen jargon. Max 400 woorden.`
+  }
+};
+
+let currentTool = 'vraag';
+
+function setTool(btn) {
+  document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentTool = btn.dataset.tool;
+  const t = TOOLS[currentTool];
+  document.getElementById('input-label').textContent = t.label;
+  document.getElementById('main-input').placeholder = t.placeholder;
+  document.getElementById('main-input').value = '';
+  document.getElementById('answer-container').innerHTML = '';
+  renderExamples();
+}
+
+function renderExamples() {
+  const chips = document.getElementById('example-chips');
+  const examples = TOOLS[currentTool].examples;
+  chips.innerHTML = examples.map(e =>
+    `<div class="chip" onclick="useExample(this)">${e.length > 60 ? e.substring(0,57)+'...' : e}</div>`
+  ).join('');
+  document.querySelectorAll('.chip').forEach((chip, i) => {
+    chip.dataset.full = examples[i];
+  });
+}
+
+function useExample(chip) {
+  document.getElementById('main-input').value = chip.dataset.full;
+  document.getElementById('main-input').focus();
+}
+
+async function submitQuestion() {
+  const input = document.getElementById('main-input').value.trim();
+  if (!input) return;
+
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  btn.innerHTML = `<div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>`;
+
+  const container = document.getElementById('answer-container');
+  container.innerHTML = `
+    <div class="answer-card">
+      <div class="answer-header">
+        <div class="answer-icon">⚖</div>
+        <div class="answer-meta">
+          <div class="answer-title">JuristAI analyseert...</div>
+          <div class="answer-sub">Even geduld</div>
+        </div>
+      </div>
+      <div class="loading">
+        <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+        Juridische analyse bezig...
+      </div>
+    </div>`;
+
+  try {
+    const tool = TOOLS[currentTool];
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: tool.systemPrompt,
+        messages: [{ role: 'user', content: input }]
+      })
+    });
+
+    const data = await response.json();
+    const text = data.content?.[0]?.text || 'Geen antwoord ontvangen.';
+    const html = formatResponse(text);
+
+    const toolLabels = {
+      vraag: 'Juridische analyse', contract: 'Contractanalyse',
+      incasso: 'Incassobrief', ontslag: 'Arbeidsrechtadvies', avg: 'AVG-advies'
+    };
+
+    container.innerHTML = `
+      <div class="answer-card">
+        <div class="answer-header">
+          <div class="answer-icon">⚖</div>
+          <div class="answer-meta">
+            <div class="answer-title">${toolLabels[currentTool]}</div>
+            <div class="answer-sub">Gebaseerd op Nederlands recht · ${new Date().toLocaleDateString('nl-NL')}</div>
+          </div>
+        </div>
+        <div class="answer-body">${html}</div>
+        <div class="answer-footer">
+          <span>Geen juridisch advies. Raadpleeg een advocaat bij complexe of hoge-risico situaties.</span>
+          <button class="copy-btn" onclick="copyAnswer()">Kopieer</button>
+        </div>
+      </div>`;
+
+    window._lastAnswer = text;
+
+  } catch (err) {
+    container.innerHTML = `
+      <div class="answer-card">
+        <div class="error">Er is een fout opgetreden: ${err.message}. Probeer het opnieuw.</div>
+      </div>`;
+  }
+
+  btn.disabled = false;
+  btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> Analyseer`;
+}
+
+function formatResponse(text) {
+  return text
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/^### (.*?)$/gm, '<h3>$1</h3>')
+    .replace(/^## (.*?)$/gm, '<h3>$1</h3>')
+    .replace(/^# (.*?)$/gm, '<h3>$1</h3>')
+    .replace(/🔴 (.*?)(\n|$)/g, '<div class="risk-high">● $1</div><br>')
+    .replace(/🟡 (.*?)(\n|$)/g, '<div class="risk-mid">● $1</div><br>')
+    .replace(/🟢 (.*?)(\n|$)/g, '<div class="risk-ok">● $1</div><br>')
+    .replace(/^[-*] (.*?)$/gm, '<li>$1</li>')
+    .replace(/(<li>.*<\/li>\n?)+/gs, m => `<ul>${m}</ul>`)
+    .replace(/\n\n/g, '</p><p>')
+    .replace(/\n/g, '<br>')
+    .replace(/^([^<])/, '<p>$1')
+    .replace(/([^>])$/, '$1</p>');
+}
+
+function copyAnswer() {
+  if (window._lastAnswer) {
+    navigator.clipboard.writeText(window._lastAnswer).then(() => {
+      const btn = document.querySelector('.copy-btn');
+      btn.textContent = 'Gekopieerd!';
+      setTimeout(() => btn.textContent = 'Kopieer', 2000);
+    });
+  }
+}
+
+document.getElementById('main-input').addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') submitQuestion();
+});
+
+renderExamples();
+</script>
+</body>
+</html>
